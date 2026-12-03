@@ -1,5 +1,4 @@
 import logging
-import time
 
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
@@ -104,10 +103,10 @@ class ContactsPage(BasePage):
     def remove_all_contacts(self):
         logger.info("Removing all contacts")
 
-        while self.get_contact_cards_number() > 0:
-            # ДОБАВЛЕНО: запоминаем количество контактов до удаления
-            count_before = self.get_contact_cards_number()
+        # ДОБАВЛЕНО: запоминаем количество контактов до удаления
+        count_before = self.get_contact_cards_number()
 
+        while self.get_contact_cards_number() > 0:
             self.open_first_contact()
             self.remove_current_contact()
 
@@ -117,3 +116,5 @@ class ContactsPage(BasePage):
                     driver.find_elements(*self.CONTACTS_CARDS)
                 ) == count_before - 1
             )
+
+            count_before -= 1

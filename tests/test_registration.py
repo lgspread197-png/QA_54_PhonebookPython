@@ -1,5 +1,6 @@
 import logging
 import uuid
+import allure
 
 from pages.registration_page import RegistrationPage
 logger = logging.getLogger(__name__)
@@ -12,6 +13,10 @@ INVALID_PASSWORD = "Manuel12345"
 INVALID_PASSWORD_EMAIL = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
 
 
+@allure.title("Successful registration with valid credentials")
+@allure.feature("REGISTRATION")
+@allure.story("Successful registration")
+@allure.description("User successfully registers with a unique email and valid password")
 def test_valid_login_success(driver):
     logger.info("Starting test_valid_login_success")
 
@@ -24,6 +29,10 @@ def test_valid_login_success(driver):
     assert registration_page.is_sign_out_displayed()
     logger.info("Registration with valid credentials successful")
 
+
+@allure.title("Registration with invalid email")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_with_invalid_email(driver):
     logger.info("Starting test_registration_with_invalid_email")
 
@@ -37,6 +46,10 @@ def test_registration_with_invalid_email(driver):
     registration_page.accept_alert()
     logger.info("Registration rejected: invalid email")
 
+
+@allure.title("Registration with invalid password")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_with_invalid_password(driver):
     logger.info("Starting test_registration_with_invalid_password")
 
@@ -50,6 +63,10 @@ def test_registration_with_invalid_password(driver):
     registration_page.accept_alert()
     logger.info("Registration rejected: invalid password")
 
+
+@allure.title("Registration with existing user")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_existed_user(driver):
     logger.info("Starting test_registration_existed_user")
 

@@ -1,4 +1,7 @@
 import logging
+
+import allure
+
 from models.contact import Contact
 from pages.add_contact_page import ContactPage
 from pages.contacts_page import ContactsPage
@@ -16,7 +19,9 @@ def create_contact():
         address=fake.street_address(),
         description=fake.sentence(nb_words=2))
 
-
+@allure.title("Edit contact name")
+@allure.feature("CONTACTS")
+@allure.story("Edit contact")
 def test_edit_contact_name_field(authenticated):
     contact_page = ContactPage(authenticated)
     contacts_page = ContactsPage(authenticated)
@@ -32,6 +37,9 @@ def test_edit_contact_name_field(authenticated):
 
     assert contacts_page.contact_name_for_phone(contact.phone) == new_name
 
+@allure.title("Edit contact last name")
+@allure.feature("CONTACTS")
+@allure.story("Edit contact")
 def test_edit_contact_last_name_field(authenticated):
     contact_page = ContactPage(authenticated)
     contacts_page = ContactsPage(authenticated)
@@ -47,6 +55,9 @@ def test_edit_contact_last_name_field(authenticated):
 
     assert contacts_page.contact_last_name() == new_last_name
 
+@allure.title("Edit contact phone")
+@allure.feature("CONTACTS")
+@allure.story("Edit contact")
 def test_edit_contact_phone_field(authenticated):
     logger.info("test_edit_contact_phone_field")
     contact_page = ContactPage(authenticated)
@@ -66,6 +77,9 @@ def test_edit_contact_phone_field(authenticated):
 
     assert contacts_page.contact_cards_visible(new_phone)
 
+@allure.title("Edit contact email")
+@allure.feature("CONTACTS")
+@allure.story("Edit contact")
 def test_edit_contact_email_field(authenticated):
     contact_page = ContactPage(authenticated)
     contacts_page = ContactsPage(authenticated)

@@ -1,6 +1,6 @@
 import logging
 import random
-
+import allure
 import pytest
 from faker import Faker
 
@@ -21,6 +21,9 @@ logger = logging.getLogger(__name__)
         fake.numerify("05#########"),
     ]
 )
+@allure.title("Add contact successfully")
+@allure.feature("CONTACTS")
+@allure.story("Add contact")
 def test_add_contact_success(authenticated, phone):
     logger.info(f"test_add_contact_success")
     contact_page = ContactPage(authenticated)
@@ -56,6 +59,9 @@ def test_add_contact_success(authenticated, phone):
         fake.numerify("05#########"),
     ]
 )
+@allure.title("Add contact with all required fields")
+@allure.feature("CONTACTS")
+@allure.story("Add contact")
 def test_add_contact_success_all_req_fields(authenticated, phone):
     contact_page = ContactPage(authenticated)
     random_suffix = random.randint(10000,1000000)
@@ -108,6 +114,9 @@ def test_add_contact_success_all_req_fields(authenticated, phone):
     "field, value, expected_alert",
     INVALID_CONTACT_FIELDS
 )
+@allure.title("Add contact with invalid phone or email")
+@allure.feature("CONTACTS")
+@allure.story("Negative contact validation")
 def test_add_contact_invalid_fields_negative(
         authenticated, field, value, expected_alert
 ):
@@ -139,6 +148,9 @@ def test_add_contact_invalid_fields_negative(
     "name, expected_card_visible",
     INVALID_NAME_FIELDS
 )
+@allure.title("Validate contact name")
+@allure.feature("CONTACTS")
+@allure.story("Contact field validation")
 def test_add_contact_name_validation(
         authenticated, name, expected_card_visible
 ):
@@ -168,6 +180,9 @@ def test_add_contact_name_validation(
     "last_name, expected_card_visible",
     INVALID_LAST_NAME_FIELDS
 )
+@allure.title("Validate contact last name")
+@allure.feature("CONTACTS")
+@allure.story("Contact field validation")
 def test_add_contact_last_name_validation(
         authenticated, last_name, expected_card_visible
 ):
@@ -197,6 +212,9 @@ def test_add_contact_last_name_validation(
     "address, expected_card_visible",
     INVALID_ADDRESS_FIELDS
 )
+@allure.title("Validate contact address")
+@allure.feature("CONTACTS")
+@allure.story("Contact field validation")
 def test_add_contact_address_validation(
         authenticated, address, expected_card_visible
 ):
