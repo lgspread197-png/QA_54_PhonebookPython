@@ -1,0 +1,4 @@
+2026-12-05 23:22:26,014-INFO-conftest-Start browser
+2026-12-05 23:22:28,198-INFO-tests.test_login-test_invalid_wrong_email
+2026-12-05 23:22:28,198-INFO-pages.login_page-Opening Login form
+2026-12-05 23:22:29,787-INFO-conftest-End browser

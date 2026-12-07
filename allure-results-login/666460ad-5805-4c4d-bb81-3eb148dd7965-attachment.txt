@@ -1,0 +1,4 @@
+2026-12-05 23:22:34,529-INFO-conftest-Start browser
+2026-12-05 23:22:35,468-INFO-tests.test_login-test_invalid_invalid_password
+2026-12-05 23:22:35,468-INFO-pages.login_page-Opening Login form
+2026-12-05 23:22:36,991-INFO-conftest-End browser
