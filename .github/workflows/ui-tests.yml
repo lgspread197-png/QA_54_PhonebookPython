@@ -2,8 +2,8 @@ name: UI Tests
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '3-59/5 * * * *'
+#  schedule:
+#    - cron: '3-59/5 * * * *'
     #- cron: '0 8 * * 1-5'
     #- cron: '*/5 8-17 * * *'
 
@@ -43,4 +43,15 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
 
-      - run: pytest tests/test_login.py --browser firefox --headless
+      - run: pytest tests/test_registration.py --browser firefox --headless --alluredir=allure-results
+
+      - name: Upload diagnostic (Firefox)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-diagnostics
+          path: |
+            logs/
+            screenshots/
+            allure-results/
+          if_no_files_found: ignore
